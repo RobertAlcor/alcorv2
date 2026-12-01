@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Loader2, X } from 'lucide-react'
+import { leadSchema, TOPIC_LABELS, type LeadInput } from '@/lib/validation'
 import {
   type LeadStatus,
   LEAD_STATUS_ORDER,
@@ -20,21 +21,17 @@ const INPUT =
 const TEXTAREA =
   'w-full px-3 py-2.5 bg-deep border border-paper-dim/30 rounded-sm text-paper placeholder:text-paper-mute/70 focus:border-signal-2 focus:outline-none transition-colors resize-y min-h-[80px] text-sm'
 
-const TOPIC_OPTIONS: { value: 'new-website' | 'relaunch' | 'seo' | 'other'; label: string }[] = [
-  { value: 'new-website', label: 'Neue Website erstellen' },
-  { value: 'relaunch', label: 'Bestehende Website überarbeiten' },
-  { value: 'seo', label: 'SEO-Beratung' },
-  { value: 'other', label: 'Etwas anderes' },
-]
+const TOPIC_OPTIONS = leadSchema.shape.topic.options.map((value) => ({
+  value,
+  label: TOPIC_LABELS[value],
+}))
 
 export function ManualLeadModal({ onCancel, onCreated }: Props) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [company, setCompany] = useState('')
-  const [topic, setTopic] = useState<
-    'new-website' | 'relaunch' | 'seo' | 'other'
-  >('new-website')
+  const [topic, setTopic] = useState<LeadInput['topic']>('new-website')
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState<LeadStatus>('new')
   const [adminNotes, setAdminNotes] = useState('')
@@ -181,15 +178,7 @@ export function ManualLeadModal({ onCancel, onCreated }: Props) {
             <select
               id="ml-topic"
               value={topic}
-              onChange={(e) =>
-                setTopic(
-                  e.target.value as
-                    | 'new-website'
-                    | 'relaunch'
-                    | 'seo'
-                    | 'other',
-                )
-              }
+              onChange={(e) => setTopic(e.target.value as LeadInput['topic'])}
               className={INPUT}
             >
               {TOPIC_OPTIONS.map((t) => (

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { leadSchema } from '@/lib/validation'
 import { isAdminLoggedIn } from '@/lib/admin-auth'
 import { supabaseAdmin } from '@/lib/supabase'
 import {
@@ -15,7 +16,7 @@ const schema = z.object({
   email: z.string().email().max(200),
   phone: z.string().max(40).optional().or(z.literal('')),
   company: z.string().max(120).optional().or(z.literal('')),
-  topic: z.enum(['new-website', 'relaunch', 'seo', 'other']),
+  topic: leadSchema.shape.topic,
   message: z.string().max(2000).optional().or(z.literal('')),
   status: z
     .enum(['new', 'contacted', 'qualified', 'won', 'lost'])
