@@ -8,7 +8,7 @@ const STATIC_ROUTE_LAST_MODIFIED: Record<string, string> = {
   '': '2026-11-24',
   '/bewerbung': '2026-11-13',
   '/leistungen': '2026-11-17',
-  '/leistungen/website-erstellung': '2026-11-13',
+  '/leistungen/website-erstellung': '2026-11-28',
   '/leistungen/relaunch': '2026-11-02',
   '/leistungen/seo-wien': '2026-11-24',
   '/it-service-wien': '2026-11-14',
