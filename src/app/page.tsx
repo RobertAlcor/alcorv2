@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Hero } from '@/components/sections/hero'
 import { SelectedProjects } from '@/components/sections/selected-projects'
+import { TaktProductSection } from '@/components/sections/takt-product'
 import { BentoGrid } from '@/components/sections/bento-grid'
 import { WebsiteServicesSection } from '@/components/sections/website-services'
 import { SelectionSection } from '@/components/sections/selection-section'
@@ -33,6 +34,7 @@ export default async function HomePage() {
       <Hero />
       <SeoCareSection />
       <SelectedProjects />
+      <TaktProductSection />
       <BentoGrid />
       <WebsiteServicesSection />
       <SelectionSection />

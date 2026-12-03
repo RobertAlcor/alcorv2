@@ -305,88 +305,83 @@ export const CASES: Case[] = [
     slug: 'buero-reinigung',
     client: 'Takt – Software für Reinigungsbetriebe',
     initials: 'T',
-    industry: 'Eigenes Produkt · Branchensoftware',
+    industry: 'Eigenes Produkt · Software für mehrere Unternehmen',
     url: '/referenzen/buero-reinigung',
-    liveUrl: 'https://reinigung.webdesign-alcor.at',
-    year: 2025,
-    brandColor: '#1E40AF',
-    brandColorAccent: '#60A5FA',
-    screenshot: '/referenzen/buero-reinigung.webp',
+    liveUrl: 'https://reinigung.webdesign-alcor.at/',
+    year: 2026,
+    brandColor: '#0B5D4A',
+    brandColorAccent: '#2FB36B',
+    screenshot: '/media/takt-dienstplan-2026-12.jpg',
+    screenshotAlt:
+      'Takt-Büroansicht mit Dienstplan und eindeutig gekennzeichneten Beispieldaten',
+    screenshotCaption:
+      'Produktansicht aus dem Testbetrieb. Gezeigt werden ausschließlich Beispieldaten; Funktionsbeschreibung aktualisiert im Dezember 2026.',
     shortDescription:
-      'Branchensoftware für Reinigungsbetriebe mit 5 bis 50 Kräften: Dienstplan, Zeiterfassung per QR-Code am Objekt, Mitarbeiter-App, Kundenportal mit Fotonachweis und Monatsrechnung – in einem System.',
-    tags: ['PHP', 'MySQL', 'Web-App', 'Eigenes Produkt'],
+      'Software für Reinigungsunternehmen: Kunden und Objekte verwalten, Teams planen, Zeiten erfassen und Vorher-/Nachher-Fotos beim Einsatz dokumentieren. Besichtigung, Angebot, Rechnungen und Kundenportal gehören zum selben Ablauf.',
+    tags: ['Branchensoftware', 'Mitarbeiter-App', 'Fotonachweise'],
     challenge:
-      'In vielen Reinigungsbetrieben laufen Dienstplan, Stunden und Reklamationen über Zettel, WhatsApp-Gruppen und Anrufe beim Vorarbeiter. Gleichzeitig verlangt § 26 AZG lückenlose Arbeitszeitaufzeichnungen, und Kunden wollen einen Nachweis, dass gereinigt wurde. Die meisten Programme am Markt kommen aus Deutschland oder den USA und sind auf österreichische Vorschriften nur angepasst.',
+      'Ein Reinigungsauftrag betrifft mehrere Menschen: Das Büro plant, Mitarbeiter arbeiten am Objekt und Kunden möchten den vereinbarten Leistungsumfang nachvollziehen. Takt führt die zugehörigen Angaben zusammen. Verschiedene Reinigungsunternehmen erhalten eigene Betriebszugänge; Inhaber, Büro, Mitarbeiter und Kunden sehen die für ihre Aufgaben vorgesehenen Bereiche.',
     approach: [
-      'Fünf Bausteine, ein Login: Büro, Mitarbeiter-App, Kundenportal, Besichtigung und Angebot, Rechnungen',
-      'Durchgängiger Datenfluss: Aus der Besichtigung wird das Angebot, aus dem Angebot das Objekt, aus dem Objekt der Dienstplan, aus dem Dienstplan die Rechnung',
-      'Anwesenheit ausschließlich über den QR-Code am Objekt – bewusst ohne Ortung',
-      'Mitarbeiter-App als Link am Handy, ohne App-Store und ohne Installation',
-      'Rechtliche Anforderungen von Anfang an eingebaut statt nachträglich angepasst',
+      'Eigene Betriebszugänge mit getrennten Firmendaten und rollenabhängigen Ansichten einrichten.',
+      'Kunden, Objekte, Mitarbeiter und wiederkehrende Leistungen mit dem Dienstplan verbinden.',
+      'Räume, Flächen und Reinigungsbedarf bei der Besichtigung aufnehmen und daraus ein Angebot als PDF erstellen.',
+      'Der Mitarbeiter-App Einsatzplan, QR-Check-in, Zeiten sowie getrennte Vorher- und Nachher-Fotos zuordnen.',
+      'Freigegebene Nachweise und Rechnungen im Kundenportal zusammenführen; Rückmeldungen im Büro bearbeiten.',
+      'Logo, Farben, Texte und Bilder für den eigenen Webauftritt des Reinigungsbetriebs pflegbar machen.',
     ],
     highlights: [
       {
-        label: 'Sechs-Schritte-Besichtigung am Tablet',
+        label: 'Büro und Dienstplan',
         description:
-          'Räume zählen, Sanitär, Zustand, Rhythmus – die Kalkulation läuft mit. Am Ende steht das Angebot als PDF mit fortlaufender Nummer. Wird es angenommen, ist das Objekt mit einem Klick angelegt.',
+          'Kunden, Objekte, Mitarbeiter und Subunternehmer bleiben mit den geplanten Einsätzen verbunden. Wiederkehrende Leistungen, Ausfälle und Vertretungen werden im Büro bearbeitet.',
       },
       {
-        label: 'Arbeitszeitaufzeichnung entsteht automatisch',
+        label: 'Vorher-/Nachher-Fotos beim Einsatz',
         description:
-          'Aus Check-in und Check-out am QR-Schild entsteht die Aufzeichnung nach § 26 AZG – mit Monatsauswertung zur Unterschrift und Export fürs Lohnbüro.',
+          'Mitarbeiter können den Zustand vor und nach der Reinigung getrennt dokumentieren. Die Bilder werden automatisch verkleinert und bleiben dem Einsatz zugeordnet. Das erleichtert die spätere Prüfung einer Rückfrage oder Beschwerde.',
       },
       {
-        label: 'Funktioniert ohne Empfang',
+        label: 'Mitarbeiter-App in sieben Sprachen',
         description:
-          'Die Mitarbeiter-App arbeitet auch im Keller weiter und überträgt später nach.',
+          'Die Web-App läuft im Handy-Browser. Mitarbeiter sehen ihre zugeteilten Einsätze, erfassen Zeiten und ergänzen Notizen oder Fotos. Vorbereitete Offline-Eingaben werden lokal zwischengespeichert und später mit dem Server abgeglichen.',
       },
       {
-        label: 'Datenschutz als Konstruktionsprinzip',
+        label: 'Von der Besichtigung zum Angebot',
         description:
-          'Keine Ortung (§ 10 AVRAG), Krankmeldung ohne Angabe eines Grundes (Art. 9 DSGVO), Auftragsverarbeitungsvertrag beim ersten Login (Art. 28 DSGVO).',
+          'Die geführte Aufnahme erfasst Fläche, Räume, Sanitäranlagen, Zustand und Reinigungsrhythmus. Die Kalkulation bildet die Grundlage für ein Angebot als PDF; nach Annahme wird das Objekt für die weitere Planung übernommen.',
       },
       {
-        label: 'Rechnungen nach § 11 UStG',
+        label: 'Rechnungen und Kundenportal',
         description:
-          'Fortlaufend nummeriert, nach Ausstellung unveränderbar, Korrektur nur per Gutschrift, Aufbewahrung nach § 132 BAO.',
+          'Das Büro bereitet Rechnungen vor, prüft sie und schreibt sie fest. Kunden können die für ihre Objekte freigegebenen Termine, dokumentierten Zeiten, Fotos und Rechnungen im eigenen Zugang ansehen.',
+      },
+      {
+        label: 'Eigene Marke und getrennte Zugänge',
+        description:
+          'Jeder Betrieb arbeitet mit seinen eigenen Kunden und Mitarbeitern. Logo, Farben und Website-Inhalte sind anpassbar; der öffentliche Webauftritt und die geschützten Arbeitsbereiche erfüllen unterschiedliche Aufgaben.',
       },
     ],
     techStack: [
       'PHP',
       'MySQL',
-      'Vanilla JavaScript',
-      'Web-App ohne App-Store',
+      'JavaScript',
+      'Progressive Web App',
       'Offline-Zwischenspeicher',
       'PDF-Erzeugung',
       'QR-Codes',
+      'Bildkomprimierung',
     ],
     results: [
-      {
-        label: 'Bausteine',
-        value: '5',
-        hint: 'ein Login, ein System',
-      },
-      {
-        label: 'Zielgruppe',
-        value: '5–50 Kräfte',
-        hint: 'Reinigungsbetriebe in Österreich',
-      },
-      {
-        label: 'Ortung',
-        value: 'Keine',
-        hint: 'Anwesenheit nur per QR-Code',
-      },
-      {
-        label: 'Installation',
-        value: 'Keine',
-        hint: 'läuft im Browser',
-      },
+      { label: 'Zielgruppe', value: 'Reinigungsbetriebe', hint: 'Eigener Zugang je Unternehmen' },
+      { label: 'Dokumentation', value: 'Vorher & Nachher', hint: 'Fotos direkt beim Einsatz' },
+      { label: 'Mitarbeiter-App', value: '7 Sprachen', hint: 'Im Handy-Browser nutzbar' },
+      { label: 'Einblick', value: 'Persönlich', hint: 'Vorführung bei Robert anfragen' },
     ],
     businessNote:
-      'Takt ist ein eigenes Produkt von WebDesign Alcor. Es zeigt, was über eine klassische Website hinaus möglich ist: Wenn Ihr Betrieb einen Ablauf hat, der in keine Standardsoftware passt, baue ich die passende Web-Anwendung.',
-    metaTitle: 'Referenz: Takt – Software für Reinigungsbetriebe',
+      'Takt ist ein eigenes Softwareprodukt von Webdesign ALCOR. Die gezeigten Ansichten stammen aus einem Testbetrieb. Für eine persönliche Vorführung und die Einrichtung für Ihr Reinigungsunternehmen sprechen Sie direkt mit Robert Alchimowicz.',
+    metaTitle: 'Takt: Reinigungssoftware mit Mitarbeiter-App | ALCOR',
     metaDescription:
-      'Eigenes Produkt von WebDesign Alcor: Dienstplan, Zeiterfassung per QR-Code, Mitarbeiter-App, Kundenportal und Rechnungen für österreichische Reinigungsbetriebe.',
+      'Takt von ALCOR: Dienstplan, Zeiterfassung, Vorher-/Nachher-Fotos, Besichtigungen, Angebote, Rechnungen und Kundenportal für Reinigungsunternehmen.',
   },
   {
     slug: 'alcorleads',

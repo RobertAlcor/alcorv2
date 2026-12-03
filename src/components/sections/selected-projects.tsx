@@ -26,9 +26,9 @@ export const FEATURED_PROJECTS = [
   {
     slug: 'buero-reinigung',
     name: 'TAKT',
-    type: 'Eigenes Produkt · Branchensoftware',
-    image: '/referenzen/buero-reinigung.webp',
-    note: 'Wie bleiben Dienste und Nachweise im Blick? Das eigene Produkt bündelt Planung, Zeiterfassung und Kundenportal.',
+    type: 'Reinigungssoftware · Eigener Zugang je Betrieb',
+    image: '/media/takt-dienstplan-2026-12.jpg',
+    note: 'Vom Büro bis zum Objekt: Dienstplan, Mitarbeiter-App, Vorher-/Nachher-Fotos, Angebote und Rechnungen in einem verbundenen Ablauf.',
   },
   {
     slug: 'alcorleads',

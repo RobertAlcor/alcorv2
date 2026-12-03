@@ -5,14 +5,14 @@ import { getPublishedBezirke } from '@/lib/bezirke'
 import { CASES } from '@/lib/cases'
 
 const STATIC_ROUTE_LAST_MODIFIED: Record<string, string> = {
-  '': '2026-11-24',
+  '': '2026-12-03',
   '/bewerbung': '2026-11-13',
   '/leistungen': '2026-11-17',
   '/leistungen/website-erstellung': '2026-11-28',
   '/leistungen/relaunch': '2026-11-02',
   '/leistungen/seo-wien': '2026-11-24',
   '/it-service-wien': '2026-11-14',
-  '/referenzen': '2026-11-24',
+  '/referenzen': '2026-12-03',
   '/preise': '2026-11-17',
   '/termin': '2026-11-02',
   '/kontakt': '2026-11-14',
@@ -20,6 +20,7 @@ const STATIC_ROUTE_LAST_MODIFIED: Record<string, string> = {
 }
 
 const PROJECT_LAST_MODIFIED: Record<string, string> = {
+  'buero-reinigung': '2026-12-03',
   'massagewelt-wien': '2026-11-02',
   cleankos: '2026-11-02',
   etikettendruck24: '2026-11-02',

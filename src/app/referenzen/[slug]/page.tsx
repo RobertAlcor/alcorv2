@@ -9,6 +9,7 @@ import { pageMetadata } from '@/lib/seo-metadata'
 import { CaseMockup } from '@/components/sections/case-mockup'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { CtaBand } from '@/components/sections/cta-band'
+import { TaktProductGallery } from '@/components/sections/takt-product'
 
 export function generateStaticParams() {
   return CASES.map(({ slug }) => ({ slug }))
@@ -95,6 +96,7 @@ export default async function CasePage({
           <p className="alcor-note mt-8 max-w-4xl">{project.businessNote}</p>
         )}
       </section>
+      {project.slug === 'buero-reinigung' && <TaktProductGallery />}
       {project.slug === 'umzugsmeister' && <section className="container-fluid alcor-section border-t border-line">
       <div className="alcor-section-head">
         <div><p className="alcor-eyebrow">Neue Website · November 2026</p><h2>Vom ersten Überblick<br />zur konkreten Anfrage.</h2></div>
