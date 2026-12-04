@@ -72,7 +72,7 @@ const STATUS_BADGE: Record<
 
 type Props = {
   booking: AdminBooking
-  onChange: () => void
+  onChange: (notice?: string) => void
 }
 
 export function BookingRow({ booking, onChange }: Props) {
@@ -97,11 +97,15 @@ export function BookingRow({ booking, onChange }: Props) {
         `/api/admin/bookings/${booking.id}/approve`,
         { method: 'POST' },
       )
+      const body = await res.json().catch(() => ({}))
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}))
         setError(body?.error ?? 'Bestätigen fehlgeschlagen.')
       } else {
-        onChange()
+        onChange(
+          body.notification === 'unconfirmed'
+            ? `#${booking.ref_number}: Bestätigung gespeichert. Versand der Bestätigungsmail unklar. Bitte Versand prüfen.`
+            : undefined,
+        )
       }
     } catch {
       setError('Netzwerkfehler.')
@@ -123,12 +127,16 @@ export function BookingRow({ booking, onChange }: Props) {
           body: JSON.stringify({ reason }),
         },
       )
+      const body = await res.json().catch(() => ({}))
       if (!res.ok) {
-        const body = await res.json().catch(() => ({}))
         setError(body?.error ?? 'Ablehnen fehlgeschlagen.')
       } else {
         setShowDeclineModal(false)
-        onChange()
+        onChange(
+          body.notification === 'unconfirmed'
+            ? `#${booking.ref_number}: Absage gespeichert. Versand der Absagemail unklar. Bitte Versand prüfen.`
+            : undefined,
+        )
       }
     } catch {
       setError('Netzwerkfehler.')

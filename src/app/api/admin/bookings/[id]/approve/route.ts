@@ -1,3 +1,4 @@
+import { attemptBookingNotification } from '@/lib/booking-notifications'
 import { NextRequest, NextResponse } from 'next/server'
 import { isAdminLoggedIn } from '@/lib/admin-auth'
 import { supabaseAdmin } from '@/lib/supabase'
@@ -62,22 +63,20 @@ export async function POST(
     )
   }
 
-  // ICS für Mail
-  const ics = generateIcs({
-    uid: `booking-${booking.ref_number}@${SITE.domain}`,
-    start: new Date(booking.slot_start),
-    end: new Date(booking.slot_end),
-    summary: `Erstgespräch ${SITE.brand} – ${booking.topic}`,
-    description: `Termin-Referenz: #${booking.ref_number}`,
-    location: locationFor(booking.channel, booking.external_address),
-    organizer: { name: SITE.founder.name, email: SITE.contact.email },
-    attendees: [{ name: booking.name, email: booking.email }],
-    url: `${siteUrl}/termin`,
-  })
+  const notification = await attemptBookingNotification('confirmation', () => {
+    const ics = generateIcs({
+      uid: `booking-${booking.ref_number}@${SITE.domain}`,
+      start: new Date(booking.slot_start),
+      end: new Date(booking.slot_end),
+      summary: `Erstgespräch ${SITE.brand} – ${booking.topic}`,
+      description: `Termin-Referenz: #${booking.ref_number}`,
+      location: locationFor(booking.channel, booking.external_address),
+      organizer: { name: SITE.founder.name, email: SITE.contact.email },
+      attendees: [{ name: booking.name, email: booking.email }],
+      url: `${siteUrl}/termin`,
+    })
 
-  // Bestätigungs-Mail an Kunde
-  try {
-    await sendBookingConfirmedToCustomer(
+    return sendBookingConfirmedToCustomer(
       {
         refNumber: booking.ref_number,
         name: booking.name,
@@ -92,12 +91,9 @@ export async function POST(
       },
       ics,
     )
-  } catch (err) {
-    console.error('Confirmation mail failed:', err)
-    // Status bleibt confirmed - Mail-Fehler ist nicht kritisch
-  }
+  })
 
-  return NextResponse.json({ ok: true })
+  return NextResponse.json({ ok: true, notification })
 }
 
 function locationFor(channel: string, externalAddress?: string): string {
