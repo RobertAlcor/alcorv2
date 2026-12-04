@@ -1,4 +1,5 @@
 export const PROJECT_DEMO_REQUESTS = {
+  'buero-reinigung': 'Takt, die Software für Reinigungsbetriebe',
   alcorleads: 'ALCOR Leads – CRM & Akquise',
   'therapieplan-android': 'Therapieplan – Android-App',
 } as const

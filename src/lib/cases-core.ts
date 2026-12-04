@@ -315,9 +315,9 @@ export const CASES: Case[] = [
     screenshotAlt:
       'Takt-Büroansicht mit Dienstplan und eindeutig gekennzeichneten Beispieldaten',
     screenshotCaption:
-      'Produktansicht aus dem Testbetrieb. Gezeigt werden ausschließlich Beispieldaten; Funktionsbeschreibung aktualisiert im Dezember 2026.',
+      'Produktansicht aus dem Testbetrieb. Gezeigt werden ausschließlich Beispieldaten; die geschützten Arbeitsbereiche sind darüber nicht zugänglich.',
     shortDescription:
-      'Software für Reinigungsunternehmen: Kunden und Objekte verwalten, Teams planen, Zeiten erfassen und Vorher-/Nachher-Fotos beim Einsatz dokumentieren. Besichtigung, Angebot, Rechnungen und Kundenportal gehören zum selben Ablauf.',
+      'Robert Alchimowicz hat Takt für den Alltag von Reinigungsbetrieben entwickelt. Aus der Besichtigung wird ein Angebot, aus dem Auftrag ein Einsatz im Dienstplan. Das Team dokumentiert Zeiten und Fotos am Objekt; das Büro verwaltet die Abrechnung.',
     tags: ['Branchensoftware', 'Mitarbeiter-App', 'Fotonachweise'],
     challenge:
       'Ein Reinigungsauftrag betrifft mehrere Menschen: Das Büro plant, Mitarbeiter arbeiten am Objekt und Kunden möchten den vereinbarten Leistungsumfang nachvollziehen. Takt führt die zugehörigen Angaben zusammen. Verschiedene Reinigungsunternehmen erhalten eigene Betriebszugänge; Inhaber, Büro, Mitarbeiter und Kunden sehen die für ihre Aufgaben vorgesehenen Bereiche.',
@@ -378,10 +378,10 @@ export const CASES: Case[] = [
       { label: 'Einblick', value: 'Persönlich', hint: 'Vorführung bei Robert anfragen' },
     ],
     businessNote:
-      'Takt ist ein eigenes Softwareprodukt von Webdesign ALCOR. Die gezeigten Ansichten stammen aus einem Testbetrieb. Für eine persönliche Vorführung und die Einrichtung für Ihr Reinigungsunternehmen sprechen Sie direkt mit Robert Alchimowicz.',
+      'Die öffentliche Produktseite erklärt die Funktionen anhand von Beispielen. In einer persönlichen Vorführung bei Robert können Sie den Ablauf besprechen, der für Ihren Betrieb zählt, etwa die Planung mehrerer Objekte oder den Nachweis beim Kunden.',
     metaTitle: 'Takt: Reinigungssoftware mit Mitarbeiter-App | ALCOR',
     metaDescription:
-      'Takt von ALCOR: Dienstplan, Zeiterfassung, Vorher-/Nachher-Fotos, Besichtigungen, Angebote, Rechnungen und Kundenportal für Reinigungsunternehmen.',
+      'Takt, die Reinigungssoftware von ALCOR: Besichtigung, Angebote, Dienstplan, QR-Zeiterfassung und Kundenportal. Produktansichten und persönliche Vorführung.',
   },
   {
     slug: 'alcorleads',
