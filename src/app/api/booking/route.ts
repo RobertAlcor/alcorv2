@@ -1,3 +1,4 @@
+import { attemptBookingNotification } from '@/lib/booking-notifications'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { randomBytes } from 'crypto'
@@ -206,9 +207,10 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    const { start: slotStart, end: slotEnd } = slotCheck
     // NUR Notification an Robert - Kunden-Mail kommt nach Approval
-    try {
-      await sendBookingPendingToAdmin({
+    await attemptBookingNotification('pending-admin', () =>
+      sendBookingPendingToAdmin({
         refNumber,
         name: data.name,
         email: data.email,
@@ -217,12 +219,10 @@ export async function POST(req: NextRequest) {
         message: data.message || '',
         channel: data.channel,
         externalAddress: data.externalAddress || '',
-        slotStart: slotCheck.start,
-        slotEnd: slotCheck.end,
-      })
-    } catch (err) {
-      console.error('Pending notification failed:', err)
-    }
+        slotStart,
+        slotEnd,
+      }),
+    )
 
     return NextResponse.json({
       ok: true,

@@ -1,3 +1,4 @@
+import { attemptBookingNotification } from '@/lib/booking-notifications'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isAdminLoggedIn } from '@/lib/admin-auth'
@@ -63,8 +64,8 @@ export async function POST(
   }
 
   // Absage-Mail an Kunde
-  try {
-    await sendBookingDeclinedToCustomer({
+  const notification = await attemptBookingNotification('decline', () =>
+    sendBookingDeclinedToCustomer({
       refNumber: booking.ref_number,
       name: booking.name,
       email: booking.email,
@@ -72,10 +73,8 @@ export async function POST(
       slotStart: new Date(booking.slot_start),
       slotEnd: new Date(booking.slot_end),
       reason,
-    })
-  } catch (err) {
-    console.error('Decline mail failed:', err)
-  }
+    }),
+  )
 
-  return NextResponse.json({ ok: true })
+  return NextResponse.json({ ok: true, notification })
 }

@@ -1,3 +1,4 @@
+import { attemptBookingNotification } from '@/lib/booking-notifications'
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isAdminLoggedIn } from '@/lib/admin-auth'
@@ -125,42 +126,39 @@ export async function POST(req: NextRequest) {
   }
 
   // Optional Bestätigungs-Mail an Kunde mit ICS
-  if (data.sendCustomerMail && insertedBooking) {
-    try {
-      const ics = generateIcs({
-        uid: `booking-${refNumber}@${SITE.domain}`,
-        start,
-        end,
-        summary: `Erstgespräch ${SITE.brand} – ${data.topic}`,
-        description: `Termin-Referenz: #${refNumber}`,
-        location: locationFor(data.channel, data.externalAddress),
-        organizer: { name: SITE.founder.name, email: SITE.contact.email },
-        attendees: [{ name: data.name, email: data.email }],
-        url: `${siteUrl}/termin`,
+  const notification = data.sendCustomerMail && insertedBooking
+    ? await attemptBookingNotification('manual-confirmation', () => {
+        const ics = generateIcs({
+          uid: `booking-${refNumber}@${SITE.domain}`,
+          start,
+          end,
+          summary: `Erstgespräch ${SITE.brand} – ${data.topic}`,
+          description: `Termin-Referenz: #${refNumber}`,
+          location: locationFor(data.channel, data.externalAddress),
+          organizer: { name: SITE.founder.name, email: SITE.contact.email },
+          attendees: [{ name: data.name, email: data.email }],
+          url: `${siteUrl}/termin`,
+        })
+
+        return sendBookingConfirmedToCustomer(
+          {
+            refNumber,
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            topic: data.topic,
+            message: data.message || '',
+            channel: data.channel,
+            externalAddress: data.externalAddress || '',
+            slotStart: start,
+            slotEnd: end,
+          },
+          ics,
+        )
       })
+    : 'not_requested'
 
-      await sendBookingConfirmedToCustomer(
-        {
-          refNumber,
-          name: data.name,
-          email: data.email,
-          phone: data.phone,
-          topic: data.topic,
-          message: data.message || '',
-          channel: data.channel,
-          externalAddress: data.externalAddress || '',
-          slotStart: start,
-          slotEnd: end,
-        },
-        ics,
-      )
-    } catch (err) {
-      console.error('Manual booking confirmation mail failed:', err)
-      // Termin bleibt confirmed, Mail-Fehler ist nicht kritisch
-    }
-  }
-
-  return NextResponse.json({ ok: true, refNumber, id: insertedBooking?.id })
+  return NextResponse.json({ ok: true, refNumber, id: insertedBooking?.id, notification })
 }
 
 function locationFor(channel: string, externalAddress?: string): string {

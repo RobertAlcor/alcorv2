@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const { stripTypeScriptTypes } = require('node:module');
+const helperSource = fs.readFileSync('src/lib/booking-notifications.ts', 'utf8').replaceAll('export ', '');
 const sourcePath = process.argv[2] || 'src/app/api/booking/route.ts';
 let source = fs.readFileSync(sourcePath,'utf8').replace(/^import[\s\S]*?from '[^']+'\n/gm,'').replaceAll('export ','');
 source = stripTypeScriptTypes(source) + '\nreturn POST;';
@@ -37,10 +38,13 @@ async function run(options={}) {
    assert(rows.some(r=>r.slot_start==='2026-11-30T23:00:00Z'),'overnight block omitted from alternatives');
    return [{isoStart:'2026-12-02T10:00:00Z'}];
  };
- const POST=Function('NextResponse','z','randomBytes','validateSlot','findAlternativeSlots','BOOKING_CONFIG','supabaseAdmin','sendBookingPendingToAdmin','generateRefNumber','checkRateLimit','getClientIp','isSuspiciousSpeed','getWorkingHours','console',source)(
- {json:(body,opts={})=>({body,status:opts.status||200})},z,()=>({toString:()=> 'mock-token'}),()=>({valid:true,start,end}),findAlternativeSlots,{durationMinutes:30},supabaseAdmin,async()=>{mailCount++},()=> 'TEST-ONLY',()=>({allowed:true}),()=> 'mock-ip',()=>false,async()=>({start:9,end:18}),{error:()=>{}});
+ const logs = [];
+ const consoleMock = {error: (...args) => logs.push(args)};
+ const attempt = Function('console', stripTypeScriptTypes(helperSource) + '\nreturn attemptBookingNotification;')(consoleMock);
+ const POST=Function('NextResponse','z','randomBytes','validateSlot','findAlternativeSlots','BOOKING_CONFIG','supabaseAdmin','sendBookingPendingToAdmin','generateRefNumber','checkRateLimit','getClientIp','isSuspiciousSpeed','getWorkingHours','attemptBookingNotification','console',source)(
+ {json:(body,opts={})=>({body,status:opts.status||200})},z,()=>({toString:()=> 'mock-token'}),()=>({valid:true,start,end}),findAlternativeSlots,{durationMinutes:30},supabaseAdmin,async()=>{mailCount++;return options.mailReject ? {data:null,error:{message:'private provider details'}} : {data:{id:'local-id'},error:null}},()=> 'TEST-ONLY',()=>({allowed:true}),()=> 'mock-ip',()=>false,async()=>({start:9,end:18}),attempt,consoleMock);
  const result=await POST({headers:{},json:async()=>({name:'Mock',email:'mock@example.invalid',phone:'00000',topic:'webdesign',channel:'phone',slotStart:start.toISOString(),source:'isolated-test'})});
- return {result,queries,insertCount,mailCount,alternativesChecked};
+ return {result,queries,insertCount,mailCount,alternativesChecked,logs};
 }
 (async()=>{
  for(const [name,options,status,inserts] of [
@@ -55,6 +59,16 @@ async function run(options={}) {
   for(const q of r.queries.filter(q=>q.n===0)){assert(q.conditions.some(c=>c[0]==='lt'&&c[1]==='slot_start'),'half-open start check');assert(q.conditions.some(c=>c[0]==='gt'&&c[1]==='slot_end'),'half-open end check');}
   console.log('PASS',name,status,'inserts/mail mocks:',inserts);
  }
- console.log('6 isolated route scenarios passed; no network, real DB or email used.');
+ const rejected=await run({mailReject:true});
+ assert.equal(rejected.result.status,200);
+ assert.equal(rejected.insertCount,1);
+ assert.equal(rejected.mailCount,1);
+ assert.equal(rejected.result.body.refNumber,'TEST-ONLY');
+ assert.equal(rejected.result.body.notification,undefined,'public response must not expose internal admin mail status');
+ assert.deepEqual(rejected.logs,[['Booking notification not accepted',{kind:'pending-admin'}]]);
+ console.log('7 isolated route scenarios passed; no network, real DB or email used.');
+ if (!process.argv[2]) {
+  require('node:child_process').execFileSync(process.execPath,['scripts/check-booking-notifications.cjs'],{stdio:'inherit'});
+ }
 })().catch(e=>{console.error(e);process.exitCode=1});
 

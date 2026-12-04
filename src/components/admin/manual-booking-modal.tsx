@@ -5,7 +5,7 @@ import { Loader2, X } from 'lucide-react'
 
 type Props = {
   onCancel: () => void
-  onCreated: () => void
+  onCreated: (notice?: string) => void
 }
 
 const LABEL =
@@ -86,7 +86,11 @@ export function ManualBookingModal({ onCancel, onCreated }: Props) {
         setSubmitting(false)
         return
       }
-      onCreated()
+      onCreated(
+        body.notification === 'unconfirmed'
+          ? `#${body.refNumber}: Termin gespeichert. Versand der Bestätigungsmail unklar. Bitte Versand prüfen.`
+          : undefined,
+      )
     } catch {
       setError('Netzwerkfehler')
       setSubmitting(false)

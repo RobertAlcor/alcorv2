@@ -24,6 +24,11 @@ export function BookingsView({ bookings, onChange }: Props) {
   const router = useRouter()
   const [subTab, setSubTab] = useState<SubTab>('pending')
   const [showModal, setShowModal] = useState(false)
+  const [mailNotices, setMailNotices] = useState<string[]>([])
+
+  function addMailNotice(notice?: string) {
+    if (notice) setMailNotices((current) => [...new Set([...current, notice])])
+  }
 
   const counts = useMemo(() => {
     return {
@@ -90,6 +95,17 @@ export function BookingsView({ bookings, onChange }: Props) {
         </button>
       </div>
 
+      {mailNotices.length > 0 && (
+        <div role="alert" className="mb-4 space-y-2 rounded-sm border border-error/30 p-3 text-sm text-error">
+          {mailNotices.map((notice) => (
+            <p key={notice}>{notice}</p>
+          ))}
+          <button type="button" className="underline" onClick={() => setMailNotices([])}>
+            Hinweise schließen
+          </button>
+        </div>
+      )}
+
       {filtered.length === 0 ? (
         <p className="text-paper-mute text-sm py-8 text-center">
           Keine Einträge.
@@ -98,7 +114,10 @@ export function BookingsView({ bookings, onChange }: Props) {
         <ul className="space-y-3">
           {filtered.map((b) => (
             <li key={b.id}>
-              <BookingRow booking={b} onChange={onChange} />
+              <BookingRow booking={b} onChange={(notice) => {
+                addMailNotice(notice)
+                onChange()
+              }} />
             </li>
           ))}
         </ul>
@@ -107,7 +126,8 @@ export function BookingsView({ bookings, onChange }: Props) {
       {showModal && (
         <ManualBookingModal
           onCancel={() => setShowModal(false)}
-          onCreated={() => {
+          onCreated={(notice) => {
+            addMailNotice(notice)
             setShowModal(false)
             router.refresh()
           }}
