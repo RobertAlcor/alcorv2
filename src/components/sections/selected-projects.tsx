@@ -26,9 +26,9 @@ export const FEATURED_PROJECTS = [
   {
     slug: 'buero-reinigung',
     name: 'TAKT',
-    type: 'Reinigungssoftware · Eigener Zugang je Betrieb',
+    type: 'Eigenentwicklung · Software für Reinigungsbetriebe',
     image: '/media/takt-dienstplan-2026-12.jpg',
-    note: 'Vom Büro bis zum Objekt: Dienstplan, Mitarbeiter-App, Vorher-/Nachher-Fotos, Angebote und Rechnungen in einem verbundenen Ablauf.',
+    note: 'Ein Reinigungsauftrag vom Angebot bis zum Nachweis: Büro, Reinigungsteam und Kunden arbeiten mit den Informationen, die sie für ihren nächsten Schritt brauchen.',
   },
   {
     slug: 'alcorleads',

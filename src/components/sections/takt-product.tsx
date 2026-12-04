@@ -1,5 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { projectAccessHref } from '@/lib/project-access'
+
+export const TAKT_FEATURES_URL = 'https://reinigung.webdesign-alcor.at/funktionen'
+const TAKT_DEMO_HREF = projectAccessHref('buero-reinigung')
 
 const MODULES = [
   {
@@ -34,9 +38,9 @@ export function TaktProductSection() {
             </h2>
           </div>
           <p>
-            Jedes Reinigungsunternehmen erhält seinen eigenen Betriebszugang. Büro,
-            Mitarbeiter und Kunden arbeiten mit den für ihre Aufgaben vorgesehenen
-            Ansichten.
+            Eine eigene Entwicklung von Robert Alchimowicz: Takt verbindet die Planung
+            im Büro, die Arbeit am Reinigungsobjekt und die Nachweise für den Kunden.
+            Jeder Reinigungsbetrieb hat seinen eigenen Zugang.
           </p>
         </div>
         <div className="grid items-start gap-8 xl:grid-cols-[1.15fr_1fr]">
@@ -64,10 +68,10 @@ export function TaktProductSection() {
             </div>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/referenzen/buero-reinigung" className="alcor-button">
-                Funktionen und Ansichten ansehen
+                Takt im Einsatz kennenlernen
               </Link>
-              <Link href="/kontakt" className="alcor-button alcor-button-outline">
-                Vorführung bei Robert anfragen
+              <Link href={TAKT_DEMO_HREF} className="alcor-button alcor-button-outline">
+                Takt-Vorführung anfragen
               </Link>
             </div>
           </div>
@@ -96,6 +100,21 @@ const VIEWS = [
   },
 ] as const
 
+const EXAMPLE_STEPS = [
+  {
+    title: 'Besichtigen und anbieten',
+    text: 'Das Büro erfasst Räume, Flächen und Reinigungsrhythmus für ein Bürogebäude. Daraus erstellt es ein Angebot als PDF.',
+  },
+  {
+    title: 'Planen und dokumentieren',
+    text: 'Ist der Auftrag angenommen, übernimmt das Büro das Objekt in die Planung. Das Team sieht den Einsatz am Handy, erfasst Zeiten per QR-Code und hinterlegt bei Bedarf Vorher- und Nachher-Fotos.',
+  },
+  {
+    title: 'Nachweise freigeben und abrechnen',
+    text: 'Das Büro prüft die Einträge und bereitet die Rechnung vor. Der Kunde sieht im Portal die für ihn freigegebenen Nachweise und Rechnungen.',
+  },
+] as const
+
 export function TaktProductGallery() {
   return (
     <section
@@ -116,6 +135,21 @@ export function TaktProductGallery() {
           persönliche Vorführung mit Blick auf Ihren eigenen Ablauf wenden Sie sich direkt
           an Robert.
         </p>
+      </div>
+      <div className="border-line bg-deep-2 mb-10 rounded-lg border p-5 sm:p-7">
+        <p className="alcor-eyebrow">Beispielablauf</p>
+        <h3 className="mb-6 text-2xl font-semibold">Ein Bürogebäude soll regelmäßig gereinigt werden</h3>
+        <ol className="grid gap-6 lg:grid-cols-3">
+          {EXAMPLE_STEPS.map((step, index) => (
+            <li key={step.title} className="border-line min-w-0 border-t pt-4">
+              <span className="text-signal-2 font-mono" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h4 className="my-2 text-lg font-semibold">{step.title}</h4>
+              <p className="text-paper-mute leading-relaxed">{step.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
       <div className="grid items-start gap-8 md:grid-cols-2">
         {VIEWS.map((view) => (
@@ -138,16 +172,11 @@ export function TaktProductGallery() {
         ))}
       </div>
       <div className="mt-10 flex flex-wrap gap-4">
-        <a
-          href="https://reinigung.webdesign-alcor.at/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="alcor-button"
-        >
-          Alle Takt-Funktionen kennenlernen
+        <a href={TAKT_FEATURES_URL} className="alcor-button">
+          Alle 11 Funktionsbereiche ansehen
         </a>
-        <Link href="/kontakt" className="alcor-button alcor-button-outline">
-          Persönliche Vorführung anfragen
+        <Link href={TAKT_DEMO_HREF} className="alcor-button alcor-button-outline">
+          Persönliche Takt-Vorführung anfragen
         </Link>
       </div>
     </section>

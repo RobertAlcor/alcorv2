@@ -65,12 +65,18 @@ function Form({ application }: { application: boolean }) {
   const [message, setMessage] = useState('')
   const [refNumber, setRefNumber] = useState<string | null>(null)
   const service = application ? undefined : getWebsiteService(params.get('service'))
-  const demoProject = application ? undefined : requestedProject(params.get('projekt'))
-  const demoMessage = demoProject
-    ? `Guten Tag Robert, ich möchte einen Einblick in ${demoProject} anfragen.
+  const projectSlug = application ? null : params.get('projekt')
+  const demoProject = requestedProject(projectSlug)
+  const isTaktDemo = projectSlug === 'buero-reinigung'
+  const demoMessage = isTaktDemo
+    ? `Guten Tag Robert, ich möchte eine persönliche Vorführung von Takt anfragen.
+
+Diesen Ablauf möchte ich in meinem Reinigungsbetrieb vereinfachen: `
+    : demoProject
+      ? `Guten Tag Robert, ich möchte einen Einblick in ${demoProject} anfragen.
 
 Mein Vorhaben / gewünschter Einsatz: `
-    : undefined
+      : undefined
   const messagePrefix = service ? `[Angebot: ${service.title}]\n\n` : ''
   const maxMessageLength = 4000 - messagePrefix.length
   const pkg = params.get('paket') || ''
@@ -225,16 +231,22 @@ Mein Vorhaben / gewünschter Einsatz: `
             ? 'Ihre Projektanfrage'
             : service
               ? `Ihre Anfrage: ${service.title}`
-              : demoProject
-                ? `Zugang anfragen: ${demoProject}`
-                : 'Ihr Anliegen'}
+              : isTaktDemo
+                ? 'Ihre Anfrage: Takt-Vorführung'
+                : demoProject
+                  ? `Zugang anfragen: ${demoProject}`
+                  : 'Ihr Anliegen'}
         </legend>
 
         {demoProject && (
           <p className="border-line bg-deep-2 text-paper-mute rounded-md border p-4 text-base">
-            Sie fragen Robert Alchimowicz persönlich nach einer Demonstration von{' '}
-            {demoProject}. Ein Zugang oder eine APK wird erst nach gesonderter Freigabe
-            bereitgestellt. Bitte beschreiben Sie kurz Ihr Vorhaben.
+            {isTaktDemo
+              ? 'Fragen Sie Robert Alchimowicz unverbindlich nach einer persönlichen Takt-Vorführung. Nennen Sie gern den Bereich, den Sie sich ansehen möchten, etwa Dienstplanung oder Zeiterfassung. Die Anfrage legt kein Konto an.'
+              : <>
+                  Sie fragen Robert Alchimowicz persönlich nach einer Demonstration von{' '}
+                  {demoProject}. Ein Zugang oder eine APK wird erst nach gesonderter Freigabe
+                  bereitgestellt. Bitte beschreiben Sie kurz Ihr Vorhaben.
+                </>}
           </p>
         )}
 

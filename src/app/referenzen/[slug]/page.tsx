@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo-metadata'
 import { CaseMockup } from '@/components/sections/case-mockup'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { CtaBand } from '@/components/sections/cta-band'
-import { TaktProductGallery } from '@/components/sections/takt-product'
+import { TAKT_FEATURES_URL, TaktProductGallery } from '@/components/sections/takt-product'
 
 export function generateStaticParams() {
   return CASES.map(({ slug }) => ({ slug }))
@@ -40,6 +40,7 @@ export default async function CasePage({
   const project = getCaseBySlug(slug)
   if (!project) notFound()
   const privateProject = project.access === 'on-request'
+  const isTakt = project.slug === 'buero-reinigung'
 
   return (
     <>
@@ -59,7 +60,11 @@ export default async function CasePage({
           <p>{project.shortDescription}</p>
         </div>
         <div className="mb-10 flex flex-wrap gap-4">
-          {privateProject ? (
+          {isTakt ? (
+            <a href={TAKT_FEATURES_URL} className="alcor-button">
+              Funktionsübersicht ansehen <ArrowUpRight size={20} aria-hidden="true" />
+            </a>
+          ) : privateProject ? (
             <Link href={projectAccessHref(project.slug)} className="alcor-button">
               Zugang bei Robert anfragen <LockKeyhole size={20} aria-hidden="true" />
             </Link>
@@ -73,9 +78,15 @@ export default async function CasePage({
               Live-Projekt öffnen <ArrowUpRight size={20} aria-hidden="true" />
             </a>
           )}
-          <Link href="/bewerbung" className="alcor-button alcor-button-outline">
-            Eigenes Projekt bewerben
-          </Link>
+          {isTakt ? (
+            <Link href={projectAccessHref(project.slug)} className="alcor-button alcor-button-outline">
+              Takt-Vorführung anfragen
+            </Link>
+          ) : (
+            <Link href="/bewerbung" className="alcor-button alcor-button-outline">
+              Eigenes Projekt bewerben
+            </Link>
+          )}
         </div>
         {privateProject && (
           <p className="alcor-note mb-8 max-w-4xl">
@@ -96,7 +107,7 @@ export default async function CasePage({
           <p className="alcor-note mt-8 max-w-4xl">{project.businessNote}</p>
         )}
       </section>
-      {project.slug === 'buero-reinigung' && <TaktProductGallery />}
+      {isTakt && <TaktProductGallery />}
       {project.slug === 'umzugsmeister' && <section className="container-fluid alcor-section border-t border-line">
       <div className="alcor-section-head">
         <div><p className="alcor-eyebrow">Neue Website · November 2026</p><h2>Vom ersten Überblick<br />zur konkreten Anfrage.</h2></div>
