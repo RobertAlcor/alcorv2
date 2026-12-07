@@ -221,22 +221,22 @@ export const CASES: Case[] = [
     brandColorAccent: '#5EEAD4',
     screenshot: '/referenzen/schmerzfrei-wien.webp',
     shortDescription:
-      'Komplette Neuentwicklung der Praxis-Website für Heilmasseurin Monika Bestereimer in Wien Brigittenau – mit eigener Terminbuchung statt Baukasten-Plugin.',
-    tags: ['Next.js', 'TypeScript', 'Terminbuchung'],
+      'Praxis-Website für Heilmasseurin Monika Bestereimer in Wien Brigittenau. Der aktuelle öffentliche Terminweg ist eine Terminanfrage mit Wunschdatum und persönlicher Terminabstimmung.',
+    tags: ['Praxis-Website', 'Terminanfrage', 'Wien'],
     challenge:
-      'Die bestehende WordPress-Site war langsam, sah aus wie viele andere Therapie-Sites und bot keine direkte Buchungsmöglichkeit. Gefragt war eine Website, die der fachlichen Kompetenz und der ruhigen, persönlichen Arbeitsweise gerecht wird – und Patient:innen direkt zur Terminbuchung führt.',
+      'Ausgangslage des dokumentierten Projekts war eine WordPress-Site ohne direkte Buchungsmöglichkeit. Ziel war ein Auftritt, der die fachliche Kompetenz und ruhige, persönliche Arbeitsweise erklärt und den Weg zur Terminanfrage erleichtert.',
     approach: [
       'Erstgespräch zur Positionierung: Was unterscheidet die Arbeit der Praxis von Standard-Massagen?',
       'Inhalte neu erstellt mit Fokus auf die drei Kernbehandlungen: Heilmassage, Liebscher & Bracht, Sculptural Facelift',
-      'Eigene Buchungslogik mit Verfügbarkeitsprüfung und automatischer E-Mail-Bestätigung',
+      'Im früheren Projektstand dokumentiert: eigene Buchungslogik mit Verfügbarkeitsprüfung und E-Mail-Bestätigung. Aktuell öffentlich: Terminanfrage mit optionalem Wunschdatum und Wunschzeit; die Praxis stimmt den Termin persönlich ab.',
       'Ruhiges, vertrauensbildendes Design mit klarer Typografie und viel Weißraum',
       'Barrierearme Bedienung als Projektziel: lesbare Inhalte, nachvollziehbare Navigation und zugängliche Kontaktwege',
     ],
     highlights: [
       {
-        label: 'Eigene Terminbuchung',
+        label: 'Terminanfrage und persönliche Abstimmung',
         description:
-          'Statt eines fertigen Plugins eine schlanke Buchungslogik: Verfügbarkeit, Zeitfenster, Bestätigungsmail – alles in eigenem Code, kein externes Buchungstool.',
+          'Patient:innen können ein Wunschdatum und eine Wunschzeit angeben. Die Praxis antwortet persönlich mit einem Terminvorschlag; die Anfrage ist keine sofortige Terminbestätigung.',
       },
       {
         label: 'Strukturierte Daten für Google',
@@ -250,12 +250,12 @@ export const CASES: Case[] = [
       },
     ],
     techStack: [
-      'Next.js (App Router)',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'Datenbank für Termine',
-      'Transaktions-E-Mails',
+      'Dokumentierter früherer Projektstand: Next.js (App Router)',
+      'Früherer Projektstand: React',
+      'Früherer Projektstand: TypeScript',
+      'Früherer Projektstand: Tailwind CSS',
+      'Früherer Projektstand: Datenbank für Termine',
+      'Früherer Projektstand: Transaktions-E-Mails',
     ],
     results: [
       {
@@ -264,9 +264,9 @@ export const CASES: Case[] = [
         hint: 'Heilmassage, Liebscher & Bracht, Sculptural Facelift',
       },
       {
-        label: 'Terminbuchung',
-        value: 'Eigenbau',
-        hint: 'ohne externes Buchungstool',
+        label: 'Aktueller Terminweg',
+        value: 'Terminanfrage',
+        hint: 'Wunschdatum und persönliche Terminabstimmung',
       },
       {
         label: 'Barrierefreiheit',
@@ -297,9 +297,9 @@ export const CASES: Case[] = [
       role: 'Diplomierte Heilmasseurin',
       verified: true,
     },
-    metaTitle: 'Referenz: schmerzfrei.wien – Praxis-Website mit Online-Booking',
+    metaTitle: 'Referenz: schmerzfrei.wien – Praxis-Website mit Terminanfrage',
     metaDescription:
-      'Von der WordPress-Site zur eigenständigen Praxis-Website mit selbst entwickelter Terminbuchung – für eine Heilmasseurin in Wien Brigittenau.',
+      'Praxis-Website für eine Heilmasseurin in Wien Brigittenau: aktueller Terminweg mit Wunschdatum und persönlicher Terminabstimmung; frühere Umsetzung gesondert dokumentiert.',
   },
   {
     slug: 'buero-reinigung',

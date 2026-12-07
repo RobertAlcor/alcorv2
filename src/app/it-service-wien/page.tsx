@@ -14,6 +14,22 @@ export const metadata = PAGE_META.itService
 
 const faqs = [
   {
+    question: 'Kann ich meinen Windows-10-PC noch weiterverwenden?',
+    answer: (
+      <>
+        Prüfen Sie zuerst in Windows Update oder mit der{' '}
+        <a href="https://support.microsoft.com/de-de/windows/deployment/install-upgrade/can-i-upgrade-to-windows-11" className="underline">PC-Integritätsprüfung</a>,
+        ob Windows 11 möglich ist. Berechtigte private Windows-10-22H2-PCs erhalten nach{' '}
+        <a href="https://www.microsoft.com/de-at/windows/extended-security-updates" className="underline">ESU-Registrierung</a>{' '}
+        bis 12.10.2027 wichtige und kritische Sicherheitsupdates, aber keinen vollen Support.
+        Für geschäftliche Geräte gilt ein separates Programm. Nennen Sie bei Ihrer{' '}
+        <Link href={itServiceRequestPath('windows-installation')} className="underline">Windows-Anfrage</Link>{' '}
+        Gerätetyp und Privat- oder Firmennutzung. Eine nötige Sicherung vor Neuinstallation
+        klären wir gesondert.
+      </>
+    ),
+  },
+  {
     question: 'Ist die Anfahrt innerhalb Wiens wirklich kostenlos?',
     answer:
       'Ja. Für einen vereinbarten Vor-Ort-Termin innerhalb Wiens wird keine eigene Anfahrtspauschale berechnet. Die beauftragte Arbeitszeit beziehungsweise die vereinbarte Serviceleistung ist kostenpflichtig.',

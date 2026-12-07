@@ -12,9 +12,9 @@ export const FEATURED_PROJECTS = [
   {
     slug: 'schmerzfrei-wien',
     name: 'schmerzfrei.wien',
-    type: 'Praxis & Terminbuchung · Wien',
+    type: 'Praxis & Terminanfrage · Wien',
     image: '/referenzen/schmerzfrei-wien.webp',
-    note: 'Von der Behandlung zur Terminanfrage: verständliche Leistungsseiten und eine integrierte Online-Buchung.',
+    note: 'Von der Behandlung zur Terminanfrage: verständliche Leistungsseiten, Wunschdatum und persönliche Terminabstimmung mit der Praxis.',
   },
   {
     slug: 'umzugsmeister',
