@@ -47,6 +47,8 @@ jobs:
         run: node scripts/audit-preview.cjs
       - name: Check booking conflicts without external services
         run: node scripts/check-booking-conflicts.cjs
+      - name: Check Vienna admin day blocks without external services
+        run: node scripts/check-busy-slot-dates.cjs
       - run: npm run build
       - run: npm run type-check
       - name: Package source without credentials or dependencies

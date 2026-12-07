@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { isAdminLoggedIn } from '@/lib/admin-auth'
 import { supabaseAdmin } from '@/lib/supabase'
+import { splitBusySlotDays } from '@/lib/busy-slot-dates'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -72,24 +73,7 @@ export async function POST(req: NextRequest) {
   // Wenn rangeMode: für jeden Tag im Range einen separaten Slot anlegen
   // (00:00-23:59 jeweils) - macht Lösch-Operation einfacher
   if (parsed.data.rangeMode) {
-    const inserts: { slot_start: string; slot_end: string; reason: string | null }[] = []
-    const cursor = new Date(start)
-    cursor.setHours(0, 0, 0, 0)
-    const endDay = new Date(end)
-    endDay.setHours(23, 59, 59, 999)
-
-    while (cursor <= endDay) {
-      const dayStart = new Date(cursor)
-      dayStart.setHours(0, 0, 0, 0)
-      const dayEnd = new Date(cursor)
-      dayEnd.setHours(23, 59, 59, 999)
-      inserts.push({
-        slot_start: dayStart.toISOString(),
-        slot_end: dayEnd.toISOString(),
-        reason,
-      })
-      cursor.setDate(cursor.getDate() + 1)
-    }
+    const inserts = splitBusySlotDays(start, end).map((slot) => ({ ...slot, reason }))
 
     const { error } = await supabaseAdmin.from('busy_slots').insert(inserts)
     if (error) {
