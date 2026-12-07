@@ -3,7 +3,9 @@ import { getViennaDateParts, viennaDateTimeToUtc } from './booking'
 /** Date inputs always represent Vienna calendar days. */
 export function busySlotBounds(date: string, startHour = 0, endHour = 24) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Ungültiges Datum')
-  const [year, month, day] = date.split('-').map(Number)
+  const year = Number(date.slice(0, 4))
+  const month = Number(date.slice(5, 7))
+  const day = Number(date.slice(8, 10))
   const calendar = new Date(Date.UTC(year, month - 1, day))
   if (calendar.toISOString().slice(0, 10) !== date ||
       !Number.isInteger(startHour) || !Number.isInteger(endHour) ||
