@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { Loader2, Plus, Trash2, X } from 'lucide-react'
+import { getViennaDateParts } from '@/lib/booking'
+import { busySlotBounds } from '@/lib/busy-slot-dates'
 
 type BusySlot = {
   id: string
@@ -136,8 +138,8 @@ function BusySlotForm({
   onCancel: () => void
   onSaved: () => void
 }) {
-  const today = new Date()
-  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+  const today = getViennaDateParts(new Date())
+  const todayIso = `${today.year}-${String(today.month).padStart(2, '0')}-${String(today.day).padStart(2, '0')}`
 
   const [mode, setMode] = useState<'single' | 'range'>('single')
 
@@ -167,41 +169,40 @@ function BusySlotForm({
       rangeMode: boolean
     }
 
-    if (mode === 'single') {
-      const start = new Date(date)
-      const end = new Date(date)
-      if (wholeDay) {
-        start.setHours(0, 0, 0, 0)
-        end.setHours(23, 59, 59, 999)
-      } else {
+    try {
+      if (mode === 'single') {
         if (startHour >= endHour) {
-          setError('Anfang muss vor Ende liegen.')
+          if (!wholeDay) {
+            setError('Anfang muss vor Ende liegen.')
+            return
+          }
+        }
+        const { start, end } = wholeDay
+          ? busySlotBounds(date)
+          : busySlotBounds(date, startHour, endHour)
+        payload = {
+          startIso: start.toISOString(),
+          endIso: end.toISOString(),
+          reason: reason.trim(),
+          rangeMode: false,
+        }
+      } else {
+        const start = busySlotBounds(rangeStart).start
+        const end = busySlotBounds(rangeEnd).end
+        if (start > end) {
+          setError('Start-Datum nach End-Datum.')
           return
         }
-        start.setHours(startHour, 0, 0, 0)
-        end.setHours(endHour, 0, 0, 0)
+        payload = {
+          startIso: start.toISOString(),
+          endIso: end.toISOString(),
+          reason: reason.trim(),
+          rangeMode: true,
+        }
       }
-      payload = {
-        startIso: start.toISOString(),
-        endIso: end.toISOString(),
-        reason: reason.trim(),
-        rangeMode: false,
-      }
-    } else {
-      const start = new Date(rangeStart)
-      const end = new Date(rangeEnd)
-      if (start > end) {
-        setError('Start-Datum nach End-Datum.')
-        return
-      }
-      start.setHours(0, 0, 0, 0)
-      end.setHours(23, 59, 59, 999)
-      payload = {
-        startIso: start.toISOString(),
-        endIso: end.toISOString(),
-        reason: reason.trim(),
-        rangeMode: true,
-      }
+    } catch {
+      setError('Ungültiges Datum oder nicht eindeutige Wiener Uhrzeit. Beim Zeitwechsel bitte den ganzen Tag wählen.')
+      return
     }
 
     setSubmitting(true)
@@ -420,8 +421,10 @@ function formatRange(s: BusySlot): string {
   const endDate = formatDate(end)
 
   // Ganzer Tag (00:00 - 23:59:59)
-  const startMidnight = start.getHours() === 0 && start.getMinutes() === 0
-  const endNearMidnight = end.getHours() === 23 && end.getMinutes() >= 59
+  const startParts = getViennaDateParts(start)
+  const endParts = getViennaDateParts(end)
+  const startMidnight = startParts.hour === 0 && startParts.minute === 0
+  const endNearMidnight = endParts.hour === 23 && endParts.minute >= 59
 
   if (startMidnight && endNearMidnight) {
     if (startDate === endDate) {
@@ -432,10 +435,10 @@ function formatRange(s: BusySlot): string {
 
   // Stunden-Slot
   if (startDate === endDate) {
-    const sh = String(start.getHours()).padStart(2, '0')
-    const sm = String(start.getMinutes()).padStart(2, '0')
-    const eh = String(end.getHours()).padStart(2, '0')
-    const em = String(end.getMinutes()).padStart(2, '0')
+    const sh = String(startParts.hour).padStart(2, '0')
+    const sm = String(startParts.minute).padStart(2, '0')
+    const eh = String(endParts.hour).padStart(2, '0')
+    const em = String(endParts.minute).padStart(2, '0')
     return `${startDate}, ${sh}:${sm}–${eh}:${em}`
   }
 
