@@ -61,7 +61,35 @@ async function route(payload, authorized=true, fail=false) {
   }, 'POST');
   return {response:await POST({json:async()=>payload}),writes};
 }
+async function checkActiveBlockList() {
+  const now = '2026-12-08T09:00:00.000Z';
+  class Clock extends Date { constructor(value) { super(value === undefined ? now : value); } }
+  const rows = [
+    {id:'active',slot_start:'2026-12-07T23:00:00Z',slot_end:'2026-12-08T22:59:59Z'},
+    {id:'future',slot_start:'2026-12-09T08:00:00Z',slot_end:'2026-12-09T09:00:00Z'},
+    {id:'expired',slot_start:'2026-12-07T08:00:00Z',slot_end:'2026-12-07T09:00:00Z'},
+    {id:'ends-now',slot_start:'2026-12-08T08:00:00Z',slot_end:now},
+  ];
+  for (const options of [{}, {denied:true}, {dbError:true}]) {
+    let queries=0, selected=rows;
+    const chain={ select:()=>chain,
+      gt(field,value){selected=rows.filter(row=>new Date(row[field])>new Date(value));return chain},
+      gte(field,value){selected=rows.filter(row=>new Date(row[field])>=new Date(value));return chain},
+      order:async()=>({data:selected,error:options.dbError?{code:'MOCK'}:null}),
+    };
+    const GET=load('src/app/api/admin/busy-slots/route.ts',{
+      Date:Clock,z,...dates,isAdminLoggedIn:async()=>!options.denied,
+      NextResponse:{json:(body,options={})=>({body,status:options.status||200})},
+      supabaseAdmin:{from(){queries++;return chain}},console:{error(){}},
+    },'GET');
+    const response=await GET();
+    if(options.denied){assert.equal(response.status,401);assert.equal(queries,0)}
+    else if(options.dbError)assert.equal(response.status,500);
+    else {assert.equal(response.status,200);assert.deepEqual(response.body.slots.map(row=>row.id),['active','future'])}
+  }
+}
 (async()=>{
+  await checkActiveBlockList();
   const single=await submit();
   assert.equal(single.payload.startIso,cases[0][1]);assert.equal(single.payload.endIso,cases[0][2]);
   const hours=await submit({wholeDay:false});assert.equal(hours.payload.startIso,'2026-12-10T08:00:00.000Z');

@@ -16,7 +16,7 @@ export async function GET() {
   const { data, error } = await supabaseAdmin
     .from('busy_slots')
     .select('id, slot_start, slot_end, reason, created_at')
-    .gte('slot_start', new Date().toISOString())
+    .gt('slot_end', new Date().toISOString())
     .order('slot_start', { ascending: true })
 
   if (error) {
