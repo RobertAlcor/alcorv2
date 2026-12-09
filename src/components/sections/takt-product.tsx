@@ -3,7 +3,29 @@ import Link from 'next/link'
 import { projectAccessHref } from '@/lib/project-access'
 
 export const TAKT_FEATURES_URL = 'https://reinigung.webdesign-alcor.at/funktionen'
+export const TAKT_WEBSITE_URL = 'https://taktreinigung.at/'
 const TAKT_DEMO_HREF = projectAccessHref('buero-reinigung')
+
+function TaktTrialOffer() {
+  return (
+    <div className="border-line bg-deep-2 mt-8 min-w-0 rounded-lg border p-5 sm:p-7">
+      <p className="alcor-eyebrow">Für Reinigungsbetriebe</p>
+      <h3 className="text-2xl font-semibold">TAKT 14 Tage kostenlos testen.</h3>
+      <p className="text-paper-mute mt-4 max-w-3xl leading-relaxed">
+        Prüfen Sie Dienstplan, QR-Zeiterfassung, Dokumentation und Kundenportal im eigenen
+        Arbeitsalltag. Ohne Kreditkarte. Der Test endet automatisch; eine kostenpflichtige
+        Nutzung vereinbaren Sie gesondert.
+      </p>
+      <p className="text-paper-mute mt-3 max-w-3xl text-sm leading-relaxed">
+        Ihr Feedback ist willkommen: Was fehlt, welche Funktion wünschen Sie sich und wo
+        hakt es noch?
+      </p>
+      <a href={TAKT_WEBSITE_URL} className="alcor-button mt-6">
+        TAKT 14 Tage kostenlos testen
+      </a>
+    </div>
+  )
+}
 
 const MODULES = [
   {
@@ -38,9 +60,9 @@ export function TaktProductSection() {
             </h2>
           </div>
           <p>
-            Eine eigene Entwicklung von Robert Alchimowicz: Takt verbindet die Planung
-            im Büro, die Arbeit am Reinigungsobjekt und die Nachweise für den Kunden.
-            Jeder Reinigungsbetrieb hat seinen eigenen Zugang.
+            Eine eigene Entwicklung von Robert Alchimowicz: Takt verbindet die Planung im
+            Büro, die Arbeit am Reinigungsobjekt und die Nachweise für den Kunden. Jeder
+            Reinigungsbetrieb hat seinen eigenen Zugang.
           </p>
         </div>
         <div className="grid items-start gap-8 xl:grid-cols-[1.15fr_1fr]">
@@ -66,6 +88,7 @@ export function TaktProductSection() {
                 </div>
               ))}
             </div>
+            <TaktTrialOffer />
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/referenzen/buero-reinigung" className="alcor-button">
                 Takt im Einsatz kennenlernen
@@ -138,7 +161,9 @@ export function TaktProductGallery() {
       </div>
       <div className="border-line bg-deep-2 mb-10 rounded-lg border p-5 sm:p-7">
         <p className="alcor-eyebrow">Beispielablauf</p>
-        <h3 className="mb-6 text-2xl font-semibold">Ein Bürogebäude soll regelmäßig gereinigt werden</h3>
+        <h3 className="mb-6 text-2xl font-semibold">
+          Ein Bürogebäude soll regelmäßig gereinigt werden
+        </h3>
         <ol className="grid gap-6 lg:grid-cols-3">
           {EXAMPLE_STEPS.map((step, index) => (
             <li key={step.title} className="border-line min-w-0 border-t pt-4">
@@ -171,6 +196,7 @@ export function TaktProductGallery() {
           </figure>
         ))}
       </div>
+      <TaktTrialOffer />
       <div className="mt-10 flex flex-wrap gap-4">
         <a href={TAKT_FEATURES_URL} className="alcor-button">
           Alle 11 Funktionsbereiche ansehen

@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo-metadata'
 import { CaseMockup } from '@/components/sections/case-mockup'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { CtaBand } from '@/components/sections/cta-band'
-import { TAKT_FEATURES_URL, TaktProductGallery } from '@/components/sections/takt-product'
+import { TAKT_WEBSITE_URL, TaktProductGallery } from '@/components/sections/takt-product'
 
 export function generateStaticParams() {
   return CASES.map(({ slug }) => ({ slug }))
@@ -61,8 +61,8 @@ export default async function CasePage({
         </div>
         <div className="mb-10 flex flex-wrap gap-4">
           {isTakt ? (
-            <a href={TAKT_FEATURES_URL} className="alcor-button">
-              Funktionsübersicht ansehen <ArrowUpRight size={20} aria-hidden="true" />
+            <a href={TAKT_WEBSITE_URL} className="alcor-button">
+              TAKT 14 Tage kostenlos testen <ArrowUpRight size={20} aria-hidden="true" />
             </a>
           ) : privateProject ? (
             <Link href={projectAccessHref(project.slug)} className="alcor-button">
