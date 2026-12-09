@@ -307,7 +307,7 @@ export const CASES: Case[] = [
     initials: 'T',
     industry: 'Eigenes Produkt · Software für mehrere Unternehmen',
     url: '/referenzen/buero-reinigung',
-    liveUrl: 'https://reinigung.webdesign-alcor.at/',
+    liveUrl: 'https://taktreinigung.at/',
     year: 2026,
     brandColor: '#0B5D4A',
     brandColorAccent: '#2FB36B',
@@ -375,13 +375,13 @@ export const CASES: Case[] = [
       { label: 'Zielgruppe', value: 'Reinigungsbetriebe', hint: 'Eigener Zugang je Unternehmen' },
       { label: 'Dokumentation', value: 'Vorher & Nachher', hint: 'Fotos direkt beim Einsatz' },
       { label: 'Mitarbeiter-App', value: '7 Sprachen', hint: 'Im Handy-Browser nutzbar' },
-      { label: 'Einblick', value: 'Persönlich', hint: 'Vorführung bei Robert anfragen' },
+      { label: 'Testphase', value: '14 Tage gratis', hint: 'Ohne Kreditkarte · endet automatisch' },
     ],
     businessNote:
-      'Die öffentliche Produktseite erklärt die Funktionen anhand von Beispielen. In einer persönlichen Vorführung bei Robert können Sie den Ablauf besprechen, der für Ihren Betrieb zählt, etwa die Planung mehrerer Objekte oder den Nachweis beim Kunden.',
+      'Auf taktreinigung.at können Reinigungsbetriebe TAKT 14 Tage kostenlos testen: ohne Kreditkarte, mit automatisch endender Testphase. Kostenpflichtig wird die Nutzung nur mit einem ausdrücklich abgeschlossenen Vertrag. Eine persönliche Vorführung bei Robert ist ebenfalls möglich; Feedback zu fehlenden Funktionen und Verbesserungswünschen ist willkommen.',
     metaTitle: 'Takt: Reinigungssoftware mit Mitarbeiter-App | ALCOR',
     metaDescription:
-      'Takt, die Reinigungssoftware von ALCOR: Besichtigung, Angebote, Dienstplan, QR-Zeiterfassung und Kundenportal. Produktansichten und persönliche Vorführung.',
+      'TAKT von ALCOR: Reinigungssoftware mit Dienstplan, QR-Zeiterfassung, Fotos und Kundenportal. 14 Tage kostenlos testen, ohne Kreditkarte. Der Test endet automatisch.',
   },
   {
     slug: 'alcorleads',
