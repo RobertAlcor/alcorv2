@@ -1,46 +1,47 @@
 ---
 title: Website-Relaunch 2026: Checkliste, damit Ihre Google-Rankings bleiben
-description: Bestandsaufnahme, Weiterleitungstabelle, Umschaltung, Kontrolle: Schritt für Schritt durch den Relaunch – damit Platzierungen, Links und Anfragen erhalten bleiben.
+description: Bestandsaufnahme, passende Weiterleitungen und Nachkontrolle: Eine Checkliste, um Risiken für bestehende URLs, Inhalte und Anfragewege beim Relaunch zu prüfen.
 date: 2026-09-21
+dateModified: 2026-12-10
 author: Robert Alchimowicz
 category: Technik
 tags: [WordPress, Performance, Strategie]
 ---
 
-Ein Relaunch ist die riskanteste Phase im Leben einer Website. Nicht wegen des neuen Designs – sondern weil dabei oft unbemerkt genau das verloren geht, was über Jahre aufgebaut wurde: Platzierungen bei Google, eingehende Links, funktionierende Adressen. Die gute Nachricht: Mit einer sauberen Checkliste lässt sich das vermeiden. Hier ist sie.
+Bei einem Relaunch können wichtige Inhalte, eingehende Links und funktionierende Adressen verloren gehen, wenn die Umstellung nicht vorbereitet wird. Die folgende Checkliste hilft, diese Risiken zu prüfen und die Übergabe nachvollziehbar zu kontrollieren. Unveränderte Google-Platzierungen lassen sich auch bei sorgfältiger Planung nicht versprechen.
 
 ## Wann ein Relaunch sinnvoll ist
 
 Nicht jede ältere Website braucht einen Neubau. Ein Relaunch lohnt sich, wenn mehrere dieser Punkte zutreffen:
 
 - Die Seite lädt am Handy spürbar länger als zwei bis drei Sekunden.
-- Sie ist am Smartphone schwer bedienbar – und von dort kommt heute der Großteil der Besuche.
+- Sie ist am Smartphone schwer bedienbar und mobile Nutzung ist für Ihre Kundschaft relevant.
 - Es kommen kaum Anfragen, obwohl Besucher da sind.
 - Plugin- oder Theme-Updates verursachen regelmäßig Fehler oder Kosten.
 - Inhalte zu ändern ist so mühsam, dass es niemand mehr macht.
-- Rechtliches ist nicht mehr aktuell: Schriften von Google-Servern, Tracking ohne Einwilligung, fehlende Barrierefreiheit.
+- Anforderungen an Datenschutz oder Barrierefreiheit sollten anhand der eingesetzten Dienste und Ihres tatsächlichen Angebots geprüft werden.
 
 Trifft nur ein Punkt zu, reichen oft gezielte Korrekturen. Ein ehrliches Audit klärt das vor jeder Investition.
 
 ## Vor dem Relaunch: Bestandsaufnahme
 
-Dieser Schritt entscheidet über Erfolg oder Rankingverlust – und wird am häufigsten ausgelassen.
+Eine dokumentierte Bestandsaufnahme zeigt, welche Inhalte und Adressen bei der Umstellung berücksichtigt werden müssen.
 
 1. **Alle Adressen erfassen.** Jede Seite, jeder Blogartikel, jedes PDF. Quellen: die XML-Sitemap, ein Crawl der Website und der Bericht „Seiten“ in der Google Search Console.
 2. **Die wertvollen Seiten bestimmen.** Welche Seiten bringen Besucher über Google? Welche werden von anderen Websites verlinkt? Diese Seiten behalten ihre Inhalte und nach Möglichkeit ihre Adresse.
 3. **Ausgangswerte sichern.** Klicks, Impressionen und Positionen der letzten drei Monate exportieren. Ohne Vorher-Werte lässt sich nachher nichts beurteilen.
-4. **Inhalte sichten.** Was bleibt, was wird überarbeitet, was kann weg? Seiten ohne Besucher und ohne Zweck dürfen verschwinden – aber mit Weiterleitung.
+4. **Inhalte sichten.** Was bleibt, was wird überarbeitet, was kann weg? Prüfen Sie auch die Aufgabe und eingehende Links einer Seite. Gibt es einen passenden Nachfolgeinhalt, kann eine Weiterleitung sinnvoll sein. Für endgültig entfernte Inhalte ohne passenden Ersatz sind 404 oder 410 angemessen.
 
 ## Die Weiterleitungstabelle: das wichtigste Dokument
 
-Für jede alte Adresse wird festgelegt, wohin sie künftig führt. Das Ergebnis ist eine schlichte Tabelle mit zwei Spalten: alt und neu. Die Regeln:
+Für relevante alte Adressen wird festgehalten, ob sie bestehen bleiben, einen passenden Nachfolger erhalten oder endgültig entfallen. Die Tabelle nennt alte URL, Ziel beziehungsweise Status und den Prüfstand. Die Regeln:
 
-- **Immer 301** (dauerhaft), nie 302.
-- **Auf die inhaltlich passende Seite** weiterleiten – nicht pauschal alles auf die Startseite. Google wertet das wie eine gelöschte Seite.
+- **Dauerhafte URL-Wechsel mit 301 oder 308** serverseitig weiterleiten. 302 oder 307 sind für vorübergehende Umleitungen vorgesehen und erfüllen einen anderen Zweck.
+- **Auf einen inhaltlich passenden Nachfolger** weiterleiten. Sachfremde Umleitungen, etwa gesammelt auf die Startseite, können als Soft-404 behandelt werden. Ohne passenden Ersatz bleibt eine echte 404- oder 410-Antwort sinnvoll.
 - **Keine Ketten.** Alt führt direkt zu neu, nicht über Zwischenstationen.
 - **Auch Varianten bedenken:** mit und ohne www, mit und ohne Schrägstrich am Ende, alte Dateiendungen wie .php oder .html.
 
-Der häufigste Fehler: Weiterleitungen zeigen auf Adressen, die es auf der neuen Website gar nicht gibt. Deshalb wird jede Zeile der Tabelle nach der Umschaltung einzeln geprüft.
+Prüfen Sie nach der Umschaltung jede Zeile: Erreicht eine Weiterleitung das vorgesehene Ziel, ist die Antwort korrekt und passt der Zielinhalt zur alten Seite?
 
 ## Während des Baus
 
@@ -52,23 +53,28 @@ Der häufigste Fehler: Weiterleitungen zeigen auf Adressen, die es auf der neuen
 
 ## Am Tag der Umschaltung
 
-1. `noindex` und Passwortschutz entfernen – der Klassiker unter den vergessenen Handgriffen.
+1. Indexfreigabe der vorgesehenen öffentlichen Seiten prüfen; dort nötigenfalls `noindex` und Vorschau-Passwortschutz entfernen. Private Admin- oder Kundenbereiche bleiben geschützt.
 2. Weiterleitungen aktivieren und die Tabelle Zeile für Zeile durchklicken.
 3. Neue Sitemap in der Search Console einreichen.
-4. Die wichtigsten Seiten über „URL-Prüfung“ zur Indexierung anmelden.
+4. Die wichtigsten Seiten über „URL-Prüfung“ kontrollieren und bei Bedarf eine Indexierungsanfrage stellen. Eine Anfrage garantiert weder Aufnahme noch Zeitpunkt oder Platzierung.
 5. Formulare testen: Kommt die Anfrage an? Kommt die Bestätigung beim Absender an?
 6. Statistik und Einwilligungsbanner prüfen, falls im Einsatz.
 
 ## Die ersten vier Wochen danach
 
-Leichte Schwankungen in den ersten ein bis zwei Wochen sind normal: Google liest die Website neu ein. Beobachten Sie in der Search Console vor allem zwei Dinge. Erstens den Bericht „Seiten“ – tauchen dort „Nicht gefunden (404)“ auf, fehlt eine Weiterleitung. Zweitens die Leistungsdaten im Vergleich zu Ihren gesicherten Ausgangswerten. Bleiben Klicks nach vier Wochen deutlich unter dem alten Niveau, liegt fast immer eine der folgenden Ursachen vor: fehlende Weiterleitungen, entfernte Inhalte oder ein vergessenes `noindex`.
+Während Google neue URLs verarbeitet, können Rankings schwanken; die Umstellung kann mehrere Wochen oder länger dauern. Unterscheiden Sie im Bericht „Seiten“ erwartete 404-/410-Antworten für entfernte Inhalte von unerwartet defekten wichtigen URLs. Prüfen Sie bei anhaltenden Rückgängen Weiterleitungen, Indexfreigaben, entfernte oder veränderte Inhalte und vergleichbare Leistungsdaten. Ein Verlust nach vier Wochen beweist für sich allein keine bestimmte technische Ursache.
 
-Die alten Weiterleitungen bleiben übrigens dauerhaft bestehen – mindestens ein Jahr, besser für immer. Sie kosten nichts und schützen jeden Link, der irgendwo im Web noch auf eine alte Adresse zeigt.
+Google empfiehlt, dauerhafte Weiterleitungen grundsätzlich mindestens ein Jahr beizubehalten. Für weiterhin genutzte externe Links kann eine längere Bereitstellung sinnvoll sein; Betrieb und Pflege werden im Projekt vereinbart.
 
 ## Sonderfall: weg von WordPress
 
-Beim Wechsel von WordPress zu handgeschriebenem Code kommen drei Punkte dazu: WordPress erzeugt viele Adressen automatisch (Kategorien, Schlagwörter, Autorenseiten, Anhänge) – auch sie brauchen ein Ziel. Bilder liegen unter `/wp-content/uploads/`; werden sie von außen verlinkt, lohnt eine Weiterleitung. Und: Die alte Installation wird nach der Umstellung vollständig entfernt, nicht nur deaktiviert – ungewartete WordPress-Reste sind ein beliebtes Einfallstor. Wie sich beide Wege grundsätzlich unterscheiden, lesen Sie im Artikel [WordPress oder handcodiert?](/blog/wordpress-oder-handcodiert-2026).
+Beim Wechsel von WordPress zu individueller Entwicklung müssen auch automatisch erzeugte Archiv-, Autoren- und Anhangadressen geprüft werden. Relevante Adressen bleiben erhalten oder führen zu einem passenden Nachfolger; nicht mehr benötigte Inhalte ohne Ersatz können 404 oder 410 liefern. Prüfen Sie außerdem verlinkte Bilder unter `/wp-content/uploads/`. Übernahme, Sicherungen und Rückfallmöglichkeit werden vor dem Abschalten der alten Installation geklärt. Wie sich beide Wege grundsätzlich unterscheiden, lesen Sie im Artikel [WordPress oder handcodiert?](/blog/wordpress-oder-handcodiert-2026).
 
-> Ein Relaunch ist dann gelungen, wenn Ihre Kundschaft eine bessere Website bemerkt – und Google gar nichts.
+> Ein Relaunch sollte Ihrer Kundschaft helfen und wichtige Inhalte, Adressen und Anfragewege nachvollziehbar erhalten. Google muss Änderungen anschließend neu verarbeiten.
+
+## Quellen zu Weiterleitungen und URL-Wechseln
+
+- [Google: dauerhafte und vorübergehende Weiterleitungen](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [Google: Websiteumzüge mit URL-Änderungen](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 
 Wenn Sie einen Relaunch planen: Ich beginne jedes Projekt mit genau dieser Bestandsaufnahme. Details zum Ablauf finden Sie unter [Website-Relaunch](/leistungen/relaunch), ein kostenloses [Erstgespräch](/termin) dauert 15 Minuten.
