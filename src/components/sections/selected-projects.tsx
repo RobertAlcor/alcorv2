@@ -47,7 +47,13 @@ export const FEATURED_PROJECTS = [
     illustration: true,
   },
 ] as const
-export function SelectedProjects() {
+export function SelectedProjects({ variant = 'all' }: { variant?: 'all' | 'websites' }) {
+  const projects = variant === 'websites'
+    ? FEATURED_PROJECTS.filter((project) =>
+        ['psychotherapie-hrdlicka', 'schmerzfrei-wien', 'umzugsmeister'].includes(project.slug)
+      )
+    : FEATURED_PROJECTS
+
   return (
     <section
       className="container-fluid alcor-section"
@@ -58,16 +64,18 @@ export function SelectedProjects() {
         <div>
           <p className="alcor-eyebrow">Ausgewählte Projekte</p>
           <h2 id="projects-title">
-            Andere Aufgaben.
-            <br />
-            <span className="text-signal-2">Konkrete Lösungen.</span>
+            {variant === 'websites' ? (
+              <>Websites für Praxen<br /><span className="text-signal-2">und Dienstleister.</span></>
+            ) : (
+              <>Andere Aufgaben.<br /><span className="text-signal-2">Konkrete Lösungen.</span></>
+            )}
           </h2>
         </div>
         <div>
           <p>
-            Wie wird aus einer Website ein verständlicher Weg zur Anfrage? Diese Projekte
-            zeigen unterschiedliche Antworten – mit Einblicken in Aufgabe, Gestaltung und
-            Umsetzung.
+            {variant === 'websites'
+              ? 'Drei umgesetzte Unternehmenswebsites: Sehen Sie, wie Leistungen, persönliche Vorstellung und Anfragewege im jeweiligen Projekt zusammenpassen.'
+              : 'Wie wird aus einer Website ein verständlicher Weg zur Anfrage? Diese Projekte zeigen unterschiedliche Antworten – mit Einblicken in Aufgabe, Gestaltung und Umsetzung.'}
           </p>
           <Link className="alcor-text-link" href="/referenzen">
             Alle Projekte ansehen <ArrowRight size={19} aria-hidden="true" />
@@ -75,7 +83,7 @@ export function SelectedProjects() {
         </div>
       </div>
       <div className="alcor-project-grid">
-        {FEATURED_PROJECTS.map((p, i) => (
+        {projects.map((p, i) => (
           <article className="alcor-project" key={p.slug}>
             <Link
               href={`/referenzen/${p.slug}`}
