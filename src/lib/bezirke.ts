@@ -171,16 +171,16 @@ export const BEZIRKE: Bezirk[] = [
       'Webdesign Reumannplatz',
     ],
     h1: 'Webdesign in Favoriten — für die Geschäfte, Praxen und Werkstätten zwischen Reumannplatz und Hauptbahnhof.',
-    lead: 'Der 10. Bezirk ist Wiens größter — und einer der vielfältigsten. Ihre Website sollte zeigen, wer Sie sind, statt in einem Baukasten-Template zu verschwinden.',
+    lead: 'Für Unternehmen in Favoriten: Leistungen, Standort und Kontaktwege verständlich darstellen und den Website-Umfang passend zu Ihrem Betrieb planen.',
     localContext:
-      'Favoriten ist mit über 213.000 Einwohnern der bevölkerungsreichste Wiener Bezirk. Vom revitalisierten Sonnwendviertel rund um den Hauptbahnhof über den lebhaften Reumannplatz bis zu den ruhigeren Wohnvierteln rund um den Laaer Berg deckt der Bezirk eine enorme wirtschaftliche Bandbreite ab. Hier finden sich kleine Gastronomiebetriebe, Friseure, Handwerker, Arzt- und Therapie-Praxen, KFZ-Werkstätten, Steuerberater und zahlreiche inhabergeführte Geschäfte.',
+      'Zwischen Sonnwendviertel, Reumannplatz und Laaer Berg können Betriebe unterschiedliche Kundengruppen und Einsatzgebiete haben. Für die Website klären wir den tatsächlichen Standort, die angebotenen Leistungen und die Angaben, die Kunden für eine Anfrage benötigen.',
     industriesParagraph:
       "Für Friseurbetriebe, Gastronomie, Handwerk oder Praxen in Favoriten kann ein klarer Auftritt die Vorbereitung einer Anfrage erleichtern. Wichtige Informationen sind Leistungen, Öffnungs- beziehungsweise Kontaktzeiten, Anfahrt und der passende nächste Schritt. Lokale Suchbegriffe müssen zum tatsächlichen Angebot passen; ein voller Terminkalender lässt sich daraus nicht versprechen.",
     painPoints: [
       "Ein Social-Media-Profil allein bietet nicht immer Raum für alle Leistungsinformationen und Kontaktwege.",
-      'Bestehende Sites sind oft uralte HTML-Seiten oder Wix-Baukästen, die mobil unbenutzbar sind.',
-      'Google-My-Business-Eintrag fehlt oder ist veraltet — der wichtigste lokale SEO-Hebel verschenkt.',
-      'Online-Terminbuchung fehlt — gerade Praxen verlieren so täglich Anfragen außerhalb der Öffnungszeiten.',
+      'Bei einer bestehenden Website sollten Lesbarkeit, Navigation und Kontaktwege auf dem Smartphone geprüft werden.',
+      'Website und Google-Unternehmensprofil sollten dieselben aktuellen Leistungen, Kontaktangaben und Öffnungszeiten nennen.',
+      'Bei Praxen sollten Besucher erkennen, wie sie eine Kontakt- oder Terminanfrage stellen können und wann eine persönliche Rückmeldung zu erwarten ist.',
     ],
     positioningParagraph:
       'Ich arbeite persönlich an ausgewählten Website-Projekten. Die einfache Basis-Homepage für 599 € umfasst eine Seite mit bereitgestellten Inhalten, responsiver Darstellung und Basis-SEO. Kein Kontaktformular, keine Animationen und keine Erstellung von Rechtstexten. Business und Premium werden individuell vereinbart. Preise sind einmalig und ohne Umsatzsteuer; Hosting und Zusatzleistungen werden separat ausgewiesen. Umfang, Zeitplan, 60 % Anzahlung, 40 % nach Abnahme und bis zu fünf Korrekturrunden werden schriftlich festgelegt.',
@@ -194,7 +194,7 @@ export const BEZIRKE: Bezirk[] = [
         question:
           'Lohnt sich eine eigene Website, wenn ich auch auf willhaben.at oder herold.at gelistet bin?',
         answer:
-          'Ja — und zwar deutlich. Listings auf Plattformen ranken bei Google oft schlechter als eine eigene Website mit lokaler Optimierung. Außerdem zahlen Sie auf den Plattformen für Sichtbarkeit, während Domain, Hosting und gegebenenfalls beauftragte Pflege der eigenen Website separat kalkulierbar sind. Plattform-Listings ergänzen eine eigene Website, ersetzen sie aber nicht.',
+          'Eine eigene Website kann Plattform-Einträge sinnvoll ergänzen: Sie bestimmen Struktur, ausführliche Leistungsinformationen und den Weg zur Anfrage. Ob Besucher über Google, ein Verzeichnis oder direkte Empfehlungen kommen, sollte anhand Ihrer tatsächlichen Anfragen beurteilt werden. Vergleichen Sie Erstellungs-, Domain-, Hosting- und gegebenenfalls Betreuungskosten mit den konkret anfallenden Plattformkosten. Eine bestimmte Platzierung ergibt sich daraus nicht.',
       },
       {
         question: 'Bauen Sie auch Websites auf Türkisch oder Bosnisch/Kroatisch/Serbisch?',
@@ -222,9 +222,9 @@ export const BEZIRKE: Bezirk[] = [
       'Webdesign Grinzing',
     ],
     h1: 'Webdesign in Döbling — für Praxen, Kanzleien und Heurige zwischen Heiligenstadt und Grinzing.',
-    lead: 'Der 19. Bezirk hat einen Ruf zu verteidigen. Ihre Website sollte ihn unterstreichen — nicht mit dem nächsten WordPress-Theme verwässern.',
+    lead: 'Für Praxen, Kanzleien und Heurigenbetriebe in Döbling plane ich einen ruhigen, gut lesbaren Auftritt. Gestaltung, Inhalte und technische Umsetzung richten sich nach dem konkreten Angebot.',
     localContext:
-      'Döbling gehört zu den wohlhabendsten Wiener Bezirken. Heuriger-Vororte wie Grinzing, Sievering und Nußdorf treffen auf Villenviertel in Hohe Warte und Cottage, dazu kommt das medizinische Cluster rund um die Privatklinik Döbling. Klientel und Patient:innen erwarten hier einen seriösen, ruhigen Auftritt — laut, blinkend oder generisch wirkt sofort fehl am Platz. Gleichzeitig ist die Konkurrenz im Premium-Segment hoch: Eine schwache Website verliert im Vergleich mit etablierten Praxen oder Kanzleien sofort an Glaubwürdigkeit.',
+      'Grinzing, Sievering, Nußdorf und Heiligenstadt stehen für unterschiedliche Standortlagen in Döbling. Bei einer Website klären wir deshalb konkrete Angaben zu Erreichbarkeit, Leistungsangebot und Kontakt- oder Reservierungsweg. Eine Praxis, eine Kanzlei und ein Heurigenbetrieb benötigen dafür unterschiedliche Inhalte und Abläufe.',
     industriesParagraph:
       "Eine Praxis, Kanzlei oder ein Gastronomiebetrieb hat unterschiedliche Anforderungen. Für eine Praxis können Leistungsinformationen und ein verständlicher Terminweg sinnvoll sein. Ein Heurigenbetrieb benötigt möglicherweise aktuelle Ausschankzeiten, eine Karte und eine passende Reservierungsmöglichkeit. Diese Abläufe bestimmen die Website, nicht ein festes Standardpaket.",
     painPoints: [

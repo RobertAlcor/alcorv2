@@ -32,6 +32,8 @@ const PROJECT_LAST_MODIFIED: Record<string, string> = {
 }
 
 const DISTRICT_LAST_MODIFIED: Record<string, string> = {
+  favoriten: '2026-12-10',
+  doebling: '2026-12-10',
   donaustadt: '2026-12-10',
   liesing: '2026-11-24',
 }

@@ -9,6 +9,7 @@ import { AuthorBox } from '@/components/blog/author-box'
 import { PostCard } from '@/components/blog/post-card'
 import { getAllPosts, getPostBySlug, formatPostDate, slugifyTag } from '@/lib/blog'
 import { getBlogSearchCopy, getBlogService } from '@/lib/blog-seo'
+import { getRelatedPosts } from '@/lib/blog-related'
 import { blogCover, blogCoverAlt } from '@/lib/blog-cover'
 import { renderMarkdown } from '@/lib/markdown'
 import { SITE } from '@/lib/site'
@@ -39,7 +40,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const copy = getBlogSearchCopy(post)
   const service = getBlogService(post)
   const all = await getAllPosts()
-  const related = all.filter((item) => item.slug !== post.slug).sort((a, b) => Number(b.tags.some((tag) => post.tags.includes(tag))) - Number(a.tags.some((tag) => post.tags.includes(tag)))).slice(0, 2)
+  const related = getRelatedPosts(post, all)
   const schema = {
     '@context': 'https://schema.org', '@type': 'BlogPosting',
     '@id': `${SITE.url}/blog/${post.slug}#article`,
