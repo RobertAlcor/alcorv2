@@ -13,7 +13,7 @@
   "src/content/blog/website-fuer-handwerker-wien.mdx": "592012387aae49e4362057e3eb6b8caa59c03b3406e8d1d798436629e1fb0da1",
   "src/content/blog/website-kosten-wien-2026.mdx": "11af4518af648b5adcfd24c044dac9ced48cca1d058de8d58ca9d92d9747bd74",
   "src/content/blog/wordpress-oder-handcodiert-2026.mdx": "fa58da127a9b7c9f20b46ba3d28a4d75962562be44157528f6768c6435452145",
-  "src/lib/bezirke.ts": "d8553bbca37e2f0e9e0f9029d3a86ce0ddfd4c0fe2010d513f9790c8fd0407ab",
+  "src/lib/bezirke.ts": "62b19791fc11aa712a4cd648699ae1eac952acb20af4317a6796124d2e71f3d6",
   "src/lib/booking.ts": "e785fb66f55bad6def1f260c346f69801872b407c5a8cc04c594f31618316809",
   "src/lib/mail.ts": "65d259e9631b30d2b363909355bd56bd647a3ca45e9e88716be6722b46f8f34e",
   "src/lib/related-pages.ts": "bd1677172019cff08e11d4a5647b1fa1de72359406d7e15cbddf4d66b53d5264",

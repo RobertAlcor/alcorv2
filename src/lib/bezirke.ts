@@ -50,6 +50,10 @@ export type Bezirk = {
     title: string
     description: string
     href: string
+    image?: {
+      src: string
+      alt: string
+    }
   }
   /** 2-4 hyperlokale FAQ */
   faqs: BezirkFAQ[]
@@ -290,6 +294,10 @@ export const BEZIRKE: Bezirk[] = [
       description:
         'Umzugsmeister hat seinen Standort in der Donaustadt. Die Projektseite zeigt Leistungs- und Ortsseiten sowie einen Anfrage-Assistenten für Umzugsdaten und Fotos. Die Referenz erklärt die umgesetzten Funktionen und verlinkt den veröffentlichten Auftritt.',
       href: '/referenzen/umzugsmeister',
+      image: {
+        src: '/media/umzugsmeister-2026-11.webp',
+        alt: 'Originalansicht der von ALCOR umgesetzten Umzugsmeister-Website',
+      },
     },
     faqs: [
       {

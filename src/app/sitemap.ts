@@ -8,7 +8,7 @@ const STATIC_ROUTE_LAST_MODIFIED: Record<string, string> = {
   '': '2026-12-09',
   '/bewerbung': '2026-11-13',
   '/leistungen': '2026-11-17',
-  '/leistungen/website-erstellung': '2026-11-28',
+  '/leistungen/website-erstellung': '2026-12-10',
   '/leistungen/relaunch': '2026-11-02',
   '/leistungen/seo-wien': '2026-11-24',
   '/it-service-wien': '2026-12-07',
@@ -32,7 +32,7 @@ const PROJECT_LAST_MODIFIED: Record<string, string> = {
 }
 
 const DISTRICT_LAST_MODIFIED: Record<string, string> = {
-  donaustadt: '2026-11-24',
+  donaustadt: '2026-12-10',
   liesing: '2026-11-24',
 }
 

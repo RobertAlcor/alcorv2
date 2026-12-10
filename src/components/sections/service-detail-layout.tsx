@@ -135,7 +135,7 @@ export function ServiceDetailLayout({ service }: { service: Service }) {
         </div>
       </section>
 
-      <SelectedProjects />
+      <SelectedProjects variant={service.slug === 'website-erstellung' ? 'websites' : 'all'} />
 
       {service.slug === 'website-erstellung' && (
         <section className="container-fluid alcor-section border-line border-t">

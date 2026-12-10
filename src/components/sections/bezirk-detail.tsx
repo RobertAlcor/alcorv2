@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/layout/breadcrumbs'
 import { CtaBand } from '@/components/sections/cta-band'
@@ -113,6 +114,26 @@ export function BezirkDetailLayout({ bezirk }: { bezirk: Bezirk }) {
               <p className="text-paper-mute leading-relaxed text-lg mb-6">
                 {bezirk.projectEvidence.description}
               </p>
+              {bezirk.projectEvidence.image && (
+                <figure className="mb-6">
+                  <Link
+                    href={bezirk.projectEvidence.href}
+                    className="relative block aspect-[16/10] overflow-hidden rounded-sm border border-line"
+                    aria-label={`${bezirk.projectEvidence.title}: Projekt ansehen`}
+                  >
+                    <Image
+                      src={bezirk.projectEvidence.image.src}
+                      alt={bezirk.projectEvidence.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 60vw, 95vw"
+                      className="object-cover object-top"
+                    />
+                  </Link>
+                  <figcaption className="text-paper-dim mt-3 text-sm">
+                    Originalansicht aus dem dokumentierten Projekt.
+                  </figcaption>
+                </figure>
+              )}
               <Link href={bezirk.projectEvidence.href} className="alcor-text-link">
                 Projekt und Live-Website ansehen
               </Link>
